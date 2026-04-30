@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="sw" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moduli ya Pili: Maana ya TTD | Pastot Aloyce</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:wght@400;700&family=Fira+Code&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        deepBlue: '#0f172a',
+                        slateDark: '#1e293b',
+                        softCyan: '#22d3ee',
+                        tealCustom: '#14b8a6',
+                        mutedPurple: '#a78bfa',
+                        softWhite: '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Font Choices */
+        .font-sans { font-family: 'Inter', sans-serif; }
+        .font-serif { font-family: 'Merriweather', serif; }
+        .font-times { font-family: 'Times New Roman', Times, serif; }
+        .font-mono { font-family: 'Fira Code', monospace; }
+
+        /* Reading Progress Bar */
+        #progress-bar {
+            height: 4px;
+            background: linear-gradient(to right, #22d3ee, #14b8a6);
+            width: 0%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            transition: width 0.2s ease;
+        }
+
+        body { transition: background-color 0.4s ease, color 0.4s ease; }
+        
+        .quiz-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .locked {
+            filter: blur(2px);
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        /* Blockquote Custom */
+        blockquote {
+            border-left: 5px solid #14b8a6;
+            background: rgba(20, 184, 166, 0.05);
+            border-radius: 0 15px 15px 0;
+        }
+    </style>
+</head>
+
+<body class="bg-softWhite text-slate-800 dark:bg-deepBlue dark:text-slate-100 font-sans" id="main-content">
+
+    <div id="progress-bar"></div>
+
+    <nav class="fixed w-full z-50 bg-white/80 dark:bg-deepBlue/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="font-bold text-xl tracking-tighter text-tealCustom">The Timothy Discipleship <span class="text-slate-400 font-light">TTD</span></div>
+            
+            <div class="flex items-center gap-3">
+                <div class="flex bg-slate-100 dark:bg-slate-800 rounded-lg p-1">
+                    <button onclick="adjustFontSize(-2)" class="px-2 py-1 hover:bg-white dark:hover:bg-slate-700 rounded transition text-xs font-bold">A-</button>
+                    <button onclick="adjustFontSize(2)" class="px-2 py-1 hover:bg-white dark:hover:bg-slate-700 rounded transition text-xs font-bold">A+</button>
+                </div>
+
+                <select onchange="changeFont(this.value)" class="bg-slate-100 dark:bg-slate-800 border-none rounded-lg text-xs p-2 outline-none cursor-pointer">
+                    <option value="font-sans">Sans-Serif</option>
+                    <option value="font-serif">Serif</option>
+                    <option value="font-times">Times New Roman</option>
+                    <option value="font-mono">Monospace</option>
+                </select>
+
+                <button onclick="toggleTheme()" class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:rotate-12 transition shadow-sm">
+                    <svg id="theme-icon" class="w-5 h-5 text-slate-600 dark:text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative pt-32 pb-20 px-6 text-center overflow-hidden">
+        <div class="max-w-4xl mx-auto relative z-10">
+            <h1 class="text-5xl md:text-7xl font-bold text-slate-900 dark:text-white mb-6 leading-tight">
+                Maana ya <span class="text-tealCustom">The Timothy Discipleship</span> (TTD)
+            </h1>
+            <div class="flex items-center justify-center gap-4 text-slate-500 dark:text-slate-400">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-full bg-teal-500 flex items-center justify-center text-white font-bold">PA</div>
+                    <span class="font-medium text-slate-700 dark:text-slate-300">Pastot Aloyce</span>
+                </div>
+                <span>•</span>
+                <time>Aprili 30, 2026</time>
+            </div>
+        </div>
+        <div class="mt-12 max-w-5xl mx-auto px-4">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" alt="Mafunzo ya Kitanzania" class="w-full h-[400px] object-cover rounded-[2rem] shadow-2xl">
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-6 pb-24" id="readable-article">
+        <div class="prose prose-slate dark:prose-invert max-w-none text-lg leading-relaxed">
+            
+            <p class="text-xl mb-12 text-slate-600 dark:text-slate-400 border-l-4 border-softCyan pl-6 italic">
+                Karibu katika Moduli ya Pili ya mafunzo haya. Hapa tutazama kwa undani maana ya The Timothy Discipleship (TTD), tukiangazia msingi wake wa kibiblia na jinsi unavyofanya kazi kama kiungo muhimu cha ukuaji.
+            </p>
+
+            <h2 class="text-3xl font-bold text-tealCustom mt-16 mb-8">1. Chimbuko la Jina: Uhusiano wa Paulo na Timotheo</h2>
+            <p>TTD imejikita katika mfumo wa uanafunzi wa karibu (one-on-one) ambapo mtu aliyekomaa kiroho anamsaidia mwingine kukua. Jina hili linatokana na namna Mtume Paulo alivyomlea Timotheo kama mwanawe katika imani.</p>
+            <ul class="list-none space-y-4 my-6">
+                <li class="flex items-start gap-3">
+                    <span class="text-tealCustom font-bold">📖 Maandiko:</span>
+                    <span>"Wewe basi, mwanangu, uwe hodari katika neema iliyo katika Kristo Yesu." (<strong>2 Timotheo 2:1</strong>).</span>
+                </li>
+            </ul>
+            <blockquote class="p-6 my-8">
+                "Uanafunzi si mradi wa darasani, bali ni maisha yanayohamishwa kutoka kwa mtu mmoja kwenda kwa mwingine." — <strong>Howard Hendricks</strong>.
+            </blockquote>
+
+            <h2 class="text-3xl font-bold text-tealCustom mt-16 mb-8">2. Kiini cha TTD: Uzalishaji wa Viongozi (Multiplication)</h2>
+            <p>Maana halisi ya TTD si tu kupata maarifa, bali ni kuandaa mlolongo wa watu watakaoweza kuwafundisha wengine. Huu ni mfumo wa kugeuza "waumini" kuwa "wafanya-wanafunzi" (disciple-makers).</p>
+            <ul class="list-none space-y-4 my-6">
+                <li class="flex items-start gap-3">
+                    <span class="text-tealCustom font-bold">📖 Maandiko:</span>
+                    <span>"Na mambo yale uliyoyasikia kwangu mbele ya mashahidi wengi, hayo uwakabidhi watu waaminifu watakaofaa kuwafundisha na wengine pia." (<strong>2 Timotheo 2:2</strong>).</span>
+                </li>
+            </ul>
+            <blockquote class="p-6 my-8">
+                "Haujakamilisha kazi ya uanafunzi mpaka yule unayemfundisha naye awe anamfundisha mtu mwingine." — <strong>Dawson Trotman</strong>.
+            </blockquote>
+
+            <h2 class="text-3xl font-bold text-tealCustom mt-16 mb-8">3. TTD kama Eneo la Uwajibikaji (Accountability)</h2>
+            <p>Tofauti na ibada kuu, TTD inatoa nafasi ya kiongozi (Timothy) na mshiriki kuwa na muda wa kusema ukweli, kurekebishana, na kuombeana kwa undani. Saa moja inayochaguliwa na Timothy ni muda wa "upasuaji wa kiroho."</p>
+            <ul class="list-none space-y-4 my-6">
+                <li class="flex items-start gap-3">
+                    <span class="text-tealCustom font-bold">📖 Maandiko:</span>
+                    <span>"Chuma hunoa chuma; ndivyo mtu ainoavyo uso wa rafiki yake." (<strong>Mithali 27:17</strong>).</span>
+                </li>
+            </ul>
+            <blockquote class="p-6 my-8">
+                "Uwajibikaji ni tunda la upendo wa kweli; huwezi kusema unampenda mtu ikiwa huna habari na hatua za maisha yake ya kiroho." — <strong>Dietrich Bonhoeffer</strong>.
+            </blockquote>
+
+            <h2 class="text-3xl font-bold text-tealCustom mt-16 mb-8">4. Malezi ya Kiroho na Kihaiba</h2>
+            <p>TTD inalenga kumjenga mtu katika pande zote (Holistic Growth). Inagusa tabia, utumishi, na maisha ya binafsi ya mwanafunzi. Ni darasa la vitendo ambapo kiongozi anakuwa mfano wa kuigwa (Role Model).</p>
+            <ul class="list-none space-y-4 my-6">
+                <li class="flex items-start gap-3">
+                    <span class="text-tealCustom font-bold">📖 Maandiko:</span>
+                    <span>"Nifuateni mimi kama mimi ninavyomfuata Kristo." (<strong>1 Wakorintho 11:1</strong>).</span>
+                </li>
+            </ul>
+            <blockquote class="p-6 my-8">
+                "Watu hawafuati kile unachosema, wanafuata kile unachofanya. Uanafunzi ni uongozi kwa mfano." — <strong>John C. Maxwell</strong>.
+            </blockquote>
+
+            <h2 class="text-3xl font-bold text-tealCustom mt-16 mb-8">5. Utayari na Unyenyekevu (Teachable Spirit)</h2>
+            <p>Ili TTD ifanikiwe, mwanafunzi lazima awe na moyo wa utayari wa kufundishika. Timothy anachagua saa moja ya kukutana ili kupima nidhamu na kipaumbele cha mwanafunzi katika mambo ya Mungu.</p>
+            <ul class="list-none space-y-4 my-6">
+                <li class="flex items-start gap-3">
+                    <span class="text-tealCustom font-bold">📖 Maandiko:</span>
+                    <span>"Mpe mwenye hekima, naye atazidi kuwa na hekima; mfundishe mwenye haki, naye atazidi kuwa na elimu." (<strong>Mithali 9:9</strong>).</span>
+                </li>
+            </ul>
+            <blockquote class="p-6 my-8">
+                "Kikwazo kikubwa cha ukuaji si ujinga, bali ni kiburi cha kufikiri kuwa tayari unajua kila kitu." — <strong>Anonymous</strong>.
+            </blockquote>
+
+            <div class="mt-16 p-8 bg-teal-50 dark:bg-slate-800 rounded-3xl border border-teal-100 dark:border-slate-700">
+                <h3 class="text-2xl font-bold text-tealCustom mb-4 text-center">Hitimisho la Moduli</h3>
+                <p class="text-center italic">The Timothy Discipleship (TTD) ndiyo "injini" ya Disciples Community Church. Bila TTD, kanisa linabaki kuwa mkusanyiko wa watu; kupitia TTD, kanisa linakuwa jeshi la Kristo lenye nidhamu na uwezo wa kuzaa matunda yanayokaa.</p>
+            </div>
+        </div>
+    </main>
+
+    <section class="max-w-4xl mx-auto px-6 py-24 border-t border-slate-200 dark:border-slate-800" id="quiz-section">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4">Sehemu ya Maswali na Majibu</h2>
+            <p class="text-slate-500 dark:text-slate-400">Jibu maswali haya 10 ili kukamilisha Moduli ya Pili. Maendeleo yako yanahifadhiwa hapa.</p>
+            
+            <div class="mt-8 bg-slate-200 dark:bg-slate-800 rounded-full h-3 overflow-hidden">
+                <div id="quiz-progress" class="h-full bg-tealCustom transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p class="mt-2 font-bold text-tealCustom" id="percentage-label">Maendeleo: 0%</p>
+        </div>
+
+        <div id="questions-grid" class="space-y-8">
+            </div>
+
+        <div id="quiz-complete" class="hidden mt-20 p-12 bg-white dark:bg-slate-800 rounded-[2.5rem] text-center shadow-2xl border border-teal-200 dark:border-teal-900">
+            <h3 class="text-3xl font-bold mb-4 text-tealCustom">Hongera sana! 🎉</h3>
+            <p class="text-xl mb-8">Umekamilisha maswali yote kumi kwa uadilifu. Sasa uko tayari kuingia kwenye <strong>Moduli ya Tatu</strong>.</p>
+            <button onclick="window.location.reload()" class="px-8 py-3 bg-tealCustom text-white rounded-full font-bold hover:scale-105 transition">Anza Upya</button>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-slate-200 dark:border-slate-800 text-center text-slate-500">
+        <p>&copy; 2026 Pastot Aloyce. The Timothy Discipleship.</p>
+    </footer>
+
+    <script>
+        // Theme Management
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            const icon = document.getElementById('theme-icon');
+            if(document.documentElement.classList.contains('dark')){
+                icon.innerHTML = '<path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path>';
+            } else {
+                icon.innerHTML = '<path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>';
+            }
+        }
+
+        // Font & Size Controls
+        function changeFont(fontClass) {
+            document.getElementById('body-content').classList.remove('font-sans', 'font-serif', 'font-times', 'font-mono');
+            document.getElementById('body-content').classList.add(fontClass);
+        }
+
+        let baseSize = 18;
+        function adjustFontSize(delta) {
+            baseSize += delta;
+            document.getElementById('readable-article').style.fontSize = baseSize + 'px';
+        }
+
+        // Progress Bar
+        window.onscroll = () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+
+        // Quiz Logic
+        const questions = [
+            { id: 1, q: "Jina la TTD linatokana na uhusiano wa akina nani?", a: "Mtume Paulo na Timotheo." },
+            { id: 2, q: "Andiko gani linamtaja Timotheo kama 'Mwana katika Imani'?", a: "2 Timotheo 2:1." },
+            { id: 3, q: "Howard Hendricks anasema uanafunzi unahamishwa kutoka kwa nini kwenda nini?", a: "Kutoka kwa mtu mmoja kwenda kwa mwingine." },
+            { id: 4, q: "Neno 'Multiplication' katika TTD lina maana gani?", a: "Kuandaa viongozi watakaofundisha wengine (Uzalishaji)." },
+            { id: 5, q: "Andiko la 2 Timotheo 2:2 linahimiza kukabidhi mambo kwa watu wa namna gani?", a: "Watu waaminifu watakaofaa kuwafundisha wengine pia." },
+            { id: 6, q: "Dawson Trotman anasema kazi ya uanafunzi inakamilika lini?", a: "Yule unayemfundisha naye anapoanza kumfundisha mwingine." },
+            { id: 7, q: "Mithali 27:17 inatumia mfano wa kitu gani kinachonoa kingine?", a: "Chuma hunoa chuma." },
+            { id: 8, q: "Nini tofauti kuu ya TTD na ibada kuu kulingana na moduli?", a: "TTD inatoa nafasi ya uwajibikaji na upasuaji wa kiroho wa ndani." },
+            { id: 9, q: "Kulingana na Maxwell, watu wanafuata nini badala ya unachosema?", a: "Wanafuata kile unachofanya (Mfano wa kuigwa)." },
+            { id: 10, q: "Ni nini kinachoitwa 'Injini' ya Disciples Community Church?", a: "The Timothy Discipleship (TTD)." }
+        ];
+
+        let answeredCount = 0;
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-grid');
+            container.innerHTML = '';
+
+            questions.forEach((q, idx) => {
+                const isLocked = idx > answeredCount;
+                const isAnswered = idx < answeredCount;
+                const isActive = idx === answeredCount;
+
+                const card = document.createElement('div');
+                card.className = `quiz-card p-8 rounded-3xl border ${isLocked ? 'locked border-slate-200 dark:border-slate-800' : 'border-teal-200 dark:border-teal-800 bg-white dark:bg-slate-800/50 shadow-lg'}`;
+                
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 bg-teal-100 dark:bg-teal-900 text-tealCustom rounded-full text-xs font-bold uppercase tracking-widest">Swali #${q.id}</span>
+                        ${isAnswered ? '<span class="text-tealCustom">✅ Imekamilika</span>' : ''}
+                    </div>
+                    <h4 class="text-xl font-semibold mb-6">${q.q}</h4>
+                    <div id="ans-${idx}" class="hidden mb-6 p-4 bg-teal-50 dark:bg-teal-900/30 rounded-xl border-l-4 border-tealCustom italic text-teal-700 dark:text-softCyan">
+                        <strong>Jibu:</strong> ${q.a}
+                    </div>
+                    ${isActive ? `<button onclick="revealAnswer(${idx})" class="px-6 py-2 bg-tealCustom text-white rounded-lg hover:bg-teal-600 transition font-bold shadow-md">Onyesha Jibu</button>` : ''}
+                `;
+                container.appendChild(card);
+            });
+
+            // Update Progress
+            const progress = (answeredCount / questions.length) * 100;
+            document.getElementById('quiz-progress').style.width = progress + '%';
+            document.getElementById('percentage-label').innerText = `Maendeleo: ${Math.round(progress)}%`;
+
+            if(answeredCount === questions.length) {
+                document.getElementById('quiz-complete').classList.remove('hidden');
+                document.getElementById('quiz-complete').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function revealAnswer(idx) {
+            document.getElementById(`ans-${idx}`).classList.remove('hidden');
+            answeredCount++;
+            setTimeout(renderQuestions, 600);
+        }
+
+        // Initialize
+        renderQuestions();
+    </script>
+</body>
+</html>
